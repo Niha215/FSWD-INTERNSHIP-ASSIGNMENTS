@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Manager</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f0f8ff;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h2 {
+            color: darkblue;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: darkblue;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        li {
+            background-color: white;
+            margin: 10px auto;
+            padding: 10px;
+            width: 250px;
+            border-radius: 5px;
+            box-shadow: 0 0 5px gray;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<h2>Student Manager</h2>
+
+<button onclick="showResults()">Show Averages</button>
+
+<ul id="output"></ul>
+
+<script>
+    let students = [
+        { name: "Niharika", marks: [80, 85, 90] },
+        { name: "Rahul", marks: [70, 75, 78] },
+        { name: "Anjali", marks: [88, 92, 85] }
+    ];
+
+    function calculateAverage(marks) {
+        let sum = 0;
+        for (let i = 0; i < marks.length; i++) {
+            sum += marks[i];
+        }
+        return sum / marks.length;
+    }
+
+    function showResults() {
+        let output = document.getElementById("output");
+        output.innerHTML = "";
+
+        students.forEach(student => {
+            let avg = calculateAverage(student.marks);
+            let li = document.createElement("li");
+            li.innerText = student.name + " Average: " + avg;
+            output.appendChild(li);
+        });
+    }
+</script>
+
+</body>
+</html>
